@@ -18,4 +18,7 @@ async def set_dataframe(
         f"df = pd.read_csv({remote_data_path!r}); "
         f"df.to_pickle({remote_df_path!r})"
     )
-    return await sandbox.exec("python", ["-c", code], timeout=timeout)
+    output = await sandbox.exec("python", ["-c", code], timeout=timeout)
+    if not output.success:
+        raise RuntimeError(f"set_dataframe failed:\n{output.stderr_text}")
+    return output

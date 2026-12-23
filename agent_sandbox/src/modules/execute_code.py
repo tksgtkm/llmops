@@ -3,6 +3,9 @@ from microsandbox import Sandbox
 
 from src.models import DataThread
 
+REMOTE_DF_PATH = "/data/df.pkl"  # set_dataframe の保存先と揃える
+LOAD_DF = f"import pandas as pd; df = pd.read_pickle({REMOTE_DF_PATH!r})\n"
+
 async def execute_code(
     sandbox: Sandbox,
     process_id: str,
@@ -11,8 +14,11 @@ async def execute_code(
     user_request: str | None = None,
     timeout: float = 1200,
 ) -> DataThread:
-    execution = await sandbox.exec("python", ["-c", code], timeout=timeout)
-    logger.debug(f"{execution=}")
+    execution = await sandbox.exec("python", ["-c", LOAD_DF + code], timeout=timeout)
+    logger.debug(
+        f"exit_code={execution.exit_code} "
+        f"stdout={execution.stdout_text!r} stderr={execution.stderr_text!r}"
+    )
     return DataThread(
         id=thread_id,
         process_id=process_id,
