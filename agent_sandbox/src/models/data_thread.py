@@ -8,7 +8,7 @@ class DataThread(BaseModel):
     error: str | None = None
     stderr: str | None = None
     stdout: str | None = None
-    is_compiled: bool = False
+    is_completed: bool = False
     observation: str | None = None
     results: list[dict] = Field(default_factory=list)
     pathes: dict = Field(default_factory=dict)
