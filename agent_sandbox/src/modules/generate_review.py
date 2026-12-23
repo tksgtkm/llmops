@@ -3,7 +3,7 @@ from src.llms.models import LLMResponse
 from src.llms.utils import load_template
 from src.models import DataThread, Review
 
-def generate_view(
+def generate_review(
     data_info: str,
     user_request: str,
     data_thread: DataThread,
